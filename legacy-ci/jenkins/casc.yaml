@@ -1,0 +1,39 @@
+jenkins:
+  systemMessage: |
+    LEGACY ci.velo3d.com — Docker on Linux host (migration source).
+    Do not use for new pipelines; migrate to Nutanix cluster on localhost:8080.
+
+  numExecutors: 2
+  mode: NORMAL
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: legacy-admin
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - string:
+              scope: GLOBAL
+              id: legacy-print-api-key
+              secret: "legacy-print-key-migrate-me"
+              description: "Print team — migrate to team-print-api-key"
+          - string:
+              scope: GLOBAL
+              id: legacy-python-pypi-token
+              secret: "legacy-pypi-token-migrate-me"
+              description: "Python team — migrate to team-python-pypi-token"
+          - usernamePassword:
+              scope: GLOBAL
+              id: legacy-assure-registry
+              username: legacy-assure
+              password: "legacy-registry-password"
+              description: "Assure registry — migrate to assure-registry-creds"
+
+unclassified:
+  location:
+    url: http://localhost:8081/

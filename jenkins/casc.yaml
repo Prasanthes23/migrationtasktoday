@@ -1,0 +1,56 @@
+jenkins:
+  systemMessage: |
+    CI/CD Migration Demo — Nutanix cluster simulation.
+    Migrated from legacy ci.velo3d.com (Docker on Linux host + host data volume).
+
+  numExecutors: 0
+  mode: EXCLUSIVE
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: admin
+        - id: team-print
+          password: team-print
+        - id: team-python
+          password: team-python
+
+  authorizationStrategy:
+    projectMatrix:
+      permissions:
+        - "Overall/Administer:admin"
+        - "Overall/Read:authenticated"
+        - "Job/Build:authenticated"
+        - "Job/Read:authenticated"
+        - "Job/Configure:admin"
+        - "Credentials/View:admin"
+        - "Credentials/Create:admin"
+
+  clouds: []
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - string:
+              scope: GLOBAL
+              id: team-print-api-key
+              secret: "demo-print-api-key-REPLACE-IN-PROD"
+              description: "Print team secret (granular per-team control)"
+          - string:
+              scope: GLOBAL
+              id: team-python-pypi-token
+              secret: "demo-pypi-token-REPLACE-IN-PROD"
+              description: "Python team PyPI token"
+          - usernamePassword:
+              scope: GLOBAL
+              id: assure-registry-creds
+              username: assure-ci
+              password: "demo-registry-password"
+              description: "Assure Docker registry credentials"
+
+unclassified:
+  location:
+    url: http://localhost:8080/

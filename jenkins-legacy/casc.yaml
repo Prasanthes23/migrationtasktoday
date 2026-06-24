@@ -1,0 +1,52 @@
+jenkins:
+  systemMessage: |
+    LEGACY ci.velo3d.com — migration SOURCE.
+    Sample pipelines, users, and credentials live here.
+    Candidate migrates everything to the target server on http://localhost:8080
+
+  numExecutors: 2
+  mode: NORMAL
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: legacy-admin
+        - id: team-print
+          password: team-print
+        - id: team-python
+          password: team-python
+
+  authorizationStrategy:
+    projectMatrix:
+      permissions:
+        - "Overall/Administer:admin"
+        - "Overall/Read:authenticated"
+        - "Job/Build:authenticated"
+        - "Job/Read:authenticated"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - string:
+              scope: GLOBAL
+              id: legacy-print-api-key
+              secret: "legacy-print-key-migrate-me"
+              description: "Print team — migrate to team-print-api-key on target"
+          - string:
+              scope: GLOBAL
+              id: legacy-python-pypi-token
+              secret: "legacy-pypi-token-migrate-me"
+              description: "Python team — migrate to team-python-pypi-token on target"
+          - usernamePassword:
+              scope: GLOBAL
+              id: legacy-assure-registry
+              username: legacy-assure
+              password: "legacy-registry-password"
+              description: "Assure registry — migrate to assure-registry-creds on target"
+
+unclassified:
+  location:
+    url: http://localhost:8081/

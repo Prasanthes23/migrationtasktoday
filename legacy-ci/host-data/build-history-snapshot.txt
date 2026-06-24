@@ -1,0 +1,6 @@
+# Legacy build history snapshot (host disk)
+# Job: assure-legacy-ui
+assure-legacy-ui #42 SUCCESS 2026-05-28T14:22:01Z
+assure-legacy-ui #41 SUCCESS 2026-05-27T09:15:33Z
+# Job: legacy-python/log_tools
+legacy-python/log_tools #18 SUCCESS 2026-05-29T11:00:00Z

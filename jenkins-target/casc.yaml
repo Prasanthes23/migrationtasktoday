@@ -1,0 +1,28 @@
+jenkins:
+  systemMessage: |
+    TARGET Nutanix cluster — migration DESTINATION (mostly empty).
+    Candidate sets up pipelines, agents, secrets, and jobs here.
+
+  numExecutors: 0
+  mode: EXCLUSIVE
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: admin
+
+  authorizationStrategy:
+    projectMatrix:
+      permissions:
+        - "Overall/Administer:admin"
+        - "Overall/Read:authenticated"
+        - "Job/Build:admin"
+        - "Job/Read:authenticated"
+        - "Credentials/View:admin"
+        - "Credentials/Create:admin"
+
+unclassified:
+  location:
+    url: http://localhost:8080/

@@ -1,0 +1,9 @@
+configuration-as-code:latest
+workflow-aggregator:latest
+cloudbees-folder:latest
+git:latest
+credentials-binding:latest
+credentials:latest
+job-dsl:latest
+docker-workflow:latest
+matrix-auth:latest

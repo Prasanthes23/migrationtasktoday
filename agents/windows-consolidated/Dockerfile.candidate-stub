@@ -1,0 +1,17 @@
+# TODO (Piece 4): Consolidate legacy print + preprint Windows agents into ONE image.
+#
+# Legacy sources (install ALL tools from both):
+#   legacy-ci/agents/windows-print/Dockerfile
+#   legacy-ci/agents/windows-preprint/Dockerfile
+#
+# Unified Jenkins labels: windows print preprint
+
+FROM jenkins/inbound-agent:latest-jdk17
+
+USER root
+
+# TODO: merge print agent dependencies (git, curl, python3, wine64)
+# TODO: merge preprint agent dependencies (zip, unzip)
+# TODO: copy simulate-windows-build.sh and entrypoint.sh
+
+USER jenkins

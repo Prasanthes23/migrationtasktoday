@@ -1,0 +1,44 @@
+{
+  "source": "ci.velo3d.com",
+  "exported_at": "2026-06-01T00:00:00Z",
+  "jobs": [
+    {
+      "name": "assure-legacy-ui",
+      "type": "workflow",
+      "location": "jenkins_ui",
+      "migrate_to": "repos/assure/Jenkinsfile",
+      "trigger": "pollSCM H/15 * * * *"
+    },
+    {
+      "name": "legacy-python/log_tools",
+      "trigger": "pollSCM H/30 * * * *",
+      "add_ci": ["ruff", "black", "osv-scanner"]
+    },
+    {
+      "name": "legacy-python/producibility-analysis",
+      "trigger": "pollSCM H/30 * * * *",
+      "add_ci": ["ruff", "black", "osv-scanner"]
+    },
+    {
+      "name": "legacy-python/pyveloprint",
+      "trigger": "pollSCM H/30 * * * *",
+      "add_ci": ["ruff", "black", "osv-scanner"]
+    },
+    {
+      "name": "legacy-python/bam-powderbed-anomaly-image-segmentation",
+      "trigger": "pollSCM H/30 * * * *",
+      "add_ci": ["ruff", "black", "osv-scanner"]
+    }
+  ],
+  "credentials_map": {
+    "legacy-print-api-key": "team-print-api-key",
+    "legacy-python-pypi-token": "team-python-pypi-token",
+    "legacy-assure-registry": "assure-registry-creds"
+  },
+  "agents": {
+    "windows_print": "legacy-ci/agents/windows-print/Dockerfile",
+    "windows_preprint": "legacy-ci/agents/windows-preprint/Dockerfile",
+    "consolidate_to": "agents/windows-consolidated/Dockerfile",
+    "unified_labels": "windows print preprint"
+  }
+}

@@ -1,0 +1,69 @@
+# Two Jenkins servers for the CI migration skills test.
+#   Legacy (source):  http://localhost:8081  admin / legacy-admin
+#   Target (Nutanix): http://localhost:8080  admin / admin
+
+services:
+  jenkins-legacy:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: jenkins-legacy
+    user: root
+    entrypoint: ["/bin/bash", "/usr/local/bin/jenkins-bootstrap.sh"]
+    ports:
+      - "8081:8080"
+      - "50001:50000"
+    volumes:
+      - legacy_jenkins_home:/var/jenkins_home
+      - ./jenkins/bootstrap.sh:/usr/local/bin/jenkins-bootstrap.sh:ro
+      - ./jenkins/plugins.txt:/usr/share/jenkins/ref/plugins.txt:ro
+      - ./jenkins-legacy/casc.yaml:/var/jenkins_config/casc.yaml:ro
+      - ./jenkins-legacy/init.groovy.d:/usr/share/jenkins/ref/init.groovy.d:ro
+      - ./legacy-ci/host-data:/var/legacy-host-data:ro
+      - ./repos:/var/jenkins_repos:ro
+    environment:
+      CASC_JENKINS_CONFIG: /var/jenkins_config/casc.yaml
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false
+    networks:
+      - ci-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/login"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 180s
+
+  jenkins-target:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: jenkins-target
+    user: root
+    entrypoint: ["/bin/bash", "/usr/local/bin/jenkins-bootstrap.sh"]
+    ports:
+      - "${TARGET_PORT:-8080}:8080"
+      - "${TARGET_AGENT_PORT:-50000}:50000"
+    volumes:
+      - target_jenkins_home:/var/jenkins_home
+      - ./jenkins/bootstrap.sh:/usr/local/bin/jenkins-bootstrap.sh:ro
+      - ./jenkins/plugins.txt:/usr/share/jenkins/ref/plugins.txt:ro
+      - ./jenkins-target/casc.yaml:/var/jenkins_config/casc.yaml:ro
+      - ./jenkins-target/init.groovy.d:/usr/share/jenkins/ref/init.groovy.d:ro
+      - ./repos:/var/jenkins_repos:ro
+    environment:
+      CASC_JENKINS_CONFIG: /var/jenkins_config/casc.yaml
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false
+    networks:
+      - ci-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/login"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 180s
+
+volumes:
+  legacy_jenkins_home:
+    name: ci-legacy-jenkins-home
+  target_jenkins_home:
+    name: ci-jenkins-home
+
+networks:
+  ci-network:
+    name: ci-demo-network
