@@ -2,7 +2,7 @@
 # Connect inbound agents after Jenkins seeds nodes (Piece 2: small agent pool).
 set -euo pipefail
 
-JENKINS_URL="${JENKINS_URL:-http://localhost:8080}"
+JENKINS_URL="${JENKINS_URL:-http://65.2.132.119:8080}"
 USER="${JENKINS_USER:-admin}"
 PASS="${JENKINS_PASS:-admin}"
 
